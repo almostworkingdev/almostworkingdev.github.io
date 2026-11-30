@@ -5,7 +5,7 @@ Personal portfolio for Scott Ho-Dente. Static HTML, CSS and JavaScript, with no 
 ## Preview
 
 ```sh
-python3 -m http.server 8000 --directory dist
+python3 -m http.server 8000
 ```
 
 Open http://localhost:8000.
@@ -20,7 +20,7 @@ node --test tests/*.test.mjs
 
 ## Files
 
-- `dist/`: website pages, scripts, styles, artwork, fonts and downloadable CV.
+- Repository root: website pages, scripts, styles, artwork (`assets/`), fonts and downloadable CV.
 - `tests/`: tests for the interactive examples, banner, theme and arcade.
 
-Pushes to `main` deploy `dist/` to GitHub Pages through `.github/workflows/pages.yml`.
+The site is served from the repository root on GitHub Pages. Pushes to `main` redeploy it.

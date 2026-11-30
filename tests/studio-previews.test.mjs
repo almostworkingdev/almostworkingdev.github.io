@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { previewPosition, nextPreviewIndex } from '../dist/studio-previews.js';
+import { previewPosition, nextPreviewIndex } from '../studio-previews.js';
 
 test('scrubbing maps the waveform bounds and clamps a pointer outside the art', () => {
   const rect = { left: 120, width: 200 };

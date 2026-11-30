@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
-const bootstrap = await readFile(new URL('../dist/theme-init.js', import.meta.url), 'utf8');
-const themeModule = (await readFile(new URL('../dist/theme.js', import.meta.url), 'utf8')).replace('export function', 'function');
+const bootstrap = await readFile(new URL('../theme-init.js', import.meta.url), 'utf8');
+const themeModule = (await readFile(new URL('../theme.js', import.meta.url), 'utf8')).replace('export function', 'function');
 function page(saved = null, darkDevice = false, blocked = false) {
   const events = {}, root = { dataset: {} }, meta = {};
   const element = name => ({ hidden: true, value: '', setAttribute(key, value) { this[key] = value; }, addEventListener(type, fn) { events[name + ':' + type] = fn; } });

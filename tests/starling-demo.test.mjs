@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStarlingExample } from '../dist/starling-demo.js';
+import { createStarlingExample } from '../starling-demo.js';
 
 test('the example starts on Hooks and prefers the final complete take', () => {
   const example = createStarlingExample();

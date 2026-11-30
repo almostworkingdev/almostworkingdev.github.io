@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cursorPose, createMoonwalkEgg } from '../dist/home-banner.js';
+import { cursorPose, createMoonwalkEgg } from '../home-banner.js';
 
 test('a cursor in front keeps the walker facing right and tracks vertical position', () => {
   const up = cursorPose(300, 70);

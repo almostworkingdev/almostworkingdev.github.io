@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newRound, nextPad, advance, hitPad, pauseRound, resumeRound } from '../dist/arcade-state.js';
+import { newRound, nextPad, advance, hitPad, pauseRound, resumeRound } from '../arcade-state.js';
 
 test('a signal scores once and moves to a different valid pad', () => {
   const round = newRound(0, false, () => 0);
