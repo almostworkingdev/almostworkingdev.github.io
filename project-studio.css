@@ -58,3 +58,5 @@
  .project-studio .project-technical dl,.project-studio .case-summary { grid-template-columns:1fr; }
  .project-studio .project-page-body>section>h2 { font-size:1.5rem; }
 }
+.gym-links { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4) var(--space-5); margin-top:var(--space-5); }
+.gym-links[hidden] { display:none; }
