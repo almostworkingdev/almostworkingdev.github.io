@@ -1,8 +1,6 @@
-import { initGallery } from './gallery.js';
 import { initMotion } from './motion.js';
 import { initArcade } from './arcade.js';
 import { initTheme } from './theme.js';
-import { initMedia } from './media.js';
 import { initHomeBanner } from './home-banner.js';
 
 const copyButton = document.getElementById('copy-link');
@@ -26,8 +24,6 @@ copyButton?.addEventListener('click', async () => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 initTheme();
-initMedia();
 if (document.getElementById('home-banner-scene')) initHomeBanner();
-if (document.getElementById('artwork-dialog')) initGallery();
 if (document.getElementById('avatar')) initMotion();
 initArcade();
