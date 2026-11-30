@@ -4,7 +4,7 @@
 .profile-introduction .profile-lead { color:var(--ink); font-size:1.5rem; line-height:1.4; max-width:36ch; margin-bottom:var(--space-4); }
 .profile-introduction>p:not(.profile-lead):not(.eyebrow) { color:var(--muted); max-width:52ch; }
 .profile-summary { padding:var(--space-5); background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--warm); }
-.profile-name { font-size:2.5rem; line-height:1.05; letter-spacing:-.045em; font-weight:600; margin-top:var(--space-5); }
+.profile-name { font-size:2.5rem; line-height:1.05; letter-spacing:-.01em; font-weight:600; margin-top:var(--space-5); }
 .profile-summary dl { margin-top:var(--space-5); }
 .profile-summary dl>div { padding-block:var(--space-3); border-top:1px solid var(--line); }
 .profile-summary dt { font-size:.875rem; color:var(--muted); }

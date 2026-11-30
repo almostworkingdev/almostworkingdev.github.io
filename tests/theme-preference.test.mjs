@@ -19,12 +19,12 @@ test('a new visitor sees After Hours even when the device uses light mode', () =
   const p = page();
   assert.equal(p.root.dataset.theme, 'dark');
   assert.equal(p.choice.value, 'dark');
-  assert.equal(p.meta.content, '#151619');
+  assert.equal(p.meta.content, '#2A2B2F');
 });
 test('an explicit light choice survives page navigation', () => {
   const p = page('light', true);
   assert.equal(p.root.dataset.theme, 'light');
-  assert.equal(p.meta.content, '#F5F5F3');
+  assert.equal(p.meta.content, '#ECEDF0');
 });
 test('device preference can be chosen, saved and restored', () => {
   const p = page(); p.choice.value = 'system'; p.events['choice:change']();

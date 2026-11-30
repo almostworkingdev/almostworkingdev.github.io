@@ -13,7 +13,7 @@ export function initTheme() {
     toggle.setAttribute('aria-pressed', String(theme === 'dark'));
     toggle.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
     choice.value = preference;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#151619' : '#F5F5F3';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#2A2B2F' : '#ECEDF0';
     if (!persist) return;
     try {
       localStorage.setItem('scott-site-theme', preference);

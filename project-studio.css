@@ -32,7 +32,6 @@
 .project-studio .project-next a { font-size:1rem; }
 .project-studio .case-summary { margin-bottom:var(--space-7); gap:var(--space-5); }
 .project-studio .case-summary dd { font-size:1rem; }
-.project-studio .beaver-documentation { margin-top:var(--space-7); }
 .project-studio .case-details { margin-top:var(--space-7); }
 .project-studio .case-decision { border-left-color:var(--warm); }
 .project-studio .project-feature-list { margin-top:0; }

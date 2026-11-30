@@ -29,21 +29,21 @@ function waveform(trimmed = false) {
 }
 
 function stops() {
-  return '<ul class="demo-stops"><li><strong>Harbour</strong><span>Kept takes</span></li><li class="needs-retake"><strong>Lane</strong><span>Incomplete · retake needed</span></li><li class="over-time"><strong>Café</strong><span>Over Max Audio Time</span></li></ul>';
+  return '<ul class="demo-stops"><li><strong>Harbour</strong><span>Kept takes</span></li><li class="needs-retake"><strong>Lane</strong><span>Incomplete, needs a retake</span></li><li class="over-time"><strong>Café</strong><span>Running long</span></li></ul>';
 }
 
 function stage(view) {
   if (view.mode === 'tours') return [
     '<div class="demo-inputs"><span>Tour script</span><span>Raw recordings</span><span>Optional enhanced audio</span></div><p>The tour workflow accepts RTF, DOCX or TXT scripts, with raw recordings paired to their stops.</p>',
-    '<p class="demo-script">“Follow the lane into town.”</p><p>The sample Lane recording ends early: “Follow the lane…”</p><div class="demo-engine"><span>SLab + Whisper base.en</span><span>Turbo rechecks flagged stops</span></div><p>Incomplete and missing sentences stay flagged for review.</p>',
+    '<p class="demo-script">“Follow the lane into town.”</p><p>The sample Lane recording ends early: “Follow the lane…”</p><div class="demo-engine"><span>Listens through every stop</span><span>Double-checks anything unclear</span></div><p>Incomplete and missing sentences stay flagged for review.</p>',
     stops() + '<p>Kept takes form one Narration track, with a region for each stop. Region labels carry the review flags.</p>',
     '<div class="demo-file"><strong>sample-tour.rpp</strong><span>First-pass REAPER project</span></div>' + stops() + '<p>Lane keeps an INCOMPLETE sentence marker. The long Café stop has a blue region, with no sentence marker for duration alone.</p>',
   ][view.step];
   return [
-    '<p class="demo-script">“Follow the lane into town.”</p><div class="demo-inputs"><span>Hook script</span><span>Tour audio folder</span></div><p>Paste a Google Docs script and review the stop-to-file pairings. This example follows one spoken line.</p>',
-    '<div class="demo-engine"><span>Small locates</span><span>Turbo refines</span><span>Large-v3 rechecks misses</span></div><div class="demo-takes" role="group" aria-label="Choose a complete sample take"><p><span>Take 1</span><span>“Follow the lane…”</span><em>Incomplete</em></p>' + [2, 3].map(take => '<button type="button" data-take="' + take + '" aria-pressed="' + (take === view.take) + '"><span>Take ' + take + '</span><span>“Follow the lane into town.”</span><em>' + (take === 3 ? 'Last complete take' : 'Complete take') + '</em></button>').join('') + '</div><p>Both complete takes match equally, so the last wins the tie. Choose either to carry it into the edit.</p>',
+    '<p class="demo-script">“Follow the lane into town.”</p><div class="demo-inputs"><span>Hook script</span><span>Tour audio folder</span></div><p>Add the script and the recordings. This example follows one spoken line.</p>',
+    '<div class="demo-engine"><span>Finds the line</span><span>Compares the takes</span><span>Flags anything missing</span></div><div class="demo-takes" role="group" aria-label="Choose a complete sample take"><p><span>Take 1</span><span>“Follow the lane…”</span><em>Incomplete</em></p>' + [2, 3].map(take => '<button type="button" data-take="' + take + '" aria-pressed="' + (take === view.take) + '"><span>Take ' + take + '</span><span>“Follow the lane into town.”</span><em>' + (take === 3 ? 'Last complete take' : 'Complete take') + '</em></button>').join('') + '</div><p>Both complete takes match equally, so the last wins the tie. Choose either to carry it into the edit.</p>',
     '<div class="demo-recording-label"><span>Take ' + view.take + '</span><span>' + (view.trimmed ? '4 sec kept' : '6 sec with edge pauses') + '</span></div>' + waveform(view.trimmed) + '<button class="demo-trim" type="button" data-trim aria-pressed="' + view.trimmed + '">Trim edge pauses: ' + (view.trimmed ? 'on' : 'off') + '</button><p>In this fictional sample, trimming removes one second from each edge. Starling also supports word-edge trims, take swapping, fades and crossfades.</p>',
-    '<div class="demo-file"><strong>sample-hook.wav</strong><span>Take ' + view.take + ' · ' + view.duration.toFixed(1) + ' sec at 1.25×</span></div><dl class="demo-export"><div><dt>Audio</dt><dd>48 kHz · mono · 24-bit</dd></div><div><dt>Loudness</dt><dd>−14 LUFS</dd></div><div><dt>Speed</dt><dd>1.25× · pitch preserved</dd></div></dl><p>In the app, export writes the WAV. This example shows the handoff settings and illustrative duration.</p>',
+    '<div class="demo-file"><strong>sample-hook.wav</strong><span>Take ' + view.take + ', ' + view.duration.toFixed(1) + ' sec</span></div><dl class="demo-export"><div><dt>Clip</dt><dd>Trimmed to the line</dd></div><div><dt>Levels</dt><dd>Evened out</dd></div><div><dt>Next step</dt><dd>Into the video edit</dd></div></dl><p>In the app, export writes the WAV. This example shows the handoff settings and illustrative duration.</p>',
   ][view.step];
 }
 

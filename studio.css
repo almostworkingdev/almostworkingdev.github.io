@@ -1,6 +1,6 @@
 /* The studio layout belongs to Home and the app directory. Shared detail pages keep their reading layout. */
 .studio-hero { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:var(--space-7); padding-block:var(--space-7) var(--space-6); }
-.studio-intro h1 { font-size:clamp(2.5rem,4.5vw,3.75rem); max-width:12ch; margin-block:var(--space-4); line-height:1.04; letter-spacing:-.055em; }
+.studio-intro h1 { font-size:clamp(2.5rem,4.5vw,3.75rem); max-width:12ch; margin-block:var(--space-4); line-height:1.04; letter-spacing:-.01em; }
 .studio-intro>p:not(.eyebrow) { color:var(--muted); max-width:37ch; font-size:1.125rem; }
 .studio-intro .intro-actions { margin-top:var(--space-5); }
 .studio-city { min-width:0; }
@@ -16,7 +16,7 @@
 .studio-section-heading h2 { margin-top:var(--space-2); }
 .studio-feature { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); border:1px solid var(--line); background:var(--panel); margin-bottom:var(--space-5); }
 .feature-copy { padding:var(--space-7); align-self:center; }
-.feature-copy h3 { margin-block:var(--space-4) var(--space-3); font-size:3rem; letter-spacing:-.045em; }
+.feature-copy h3 { margin-block:var(--space-4) var(--space-3); font-size:3rem; letter-spacing:-.01em; }
 .feature-copy .feature-lead { font-size:1.75rem; line-height:1.2; letter-spacing:-.025em; color:var(--ink); margin-bottom:var(--space-4); }
 .feature-copy>p:not(.eyebrow):not(.feature-lead) { color:var(--muted); max-width:37ch; }
 .feature-tags { display:flex; gap:var(--space-3) var(--space-5); flex-wrap:wrap; color:var(--muted); margin-top:var(--space-4); font-size:.875rem; }
@@ -66,7 +66,7 @@
 .script-line.is-current { color:var(--warm); border-left-color:var(--warm); background:var(--panel); }
 .visual-alpha { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:var(--space-5); }
 .alpha-art { height:100%; min-height:0; position:relative; display:flex; align-items:center; justify-content:center; background-color:var(--page-bg); background-image:linear-gradient(45deg,var(--line) 25%,transparent 25%),linear-gradient(-45deg,var(--line) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--line) 75%),linear-gradient(-45deg,transparent 75%,var(--line) 75%); background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
-.alpha-title { font-weight:700; font-size:2rem; letter-spacing:-.05em; line-height:.98; color:var(--warm-ink); background:var(--warm-fill); padding:var(--space-3); transform:rotate(-6deg); }
+.alpha-title { font-weight:700; font-size:2rem; letter-spacing:-.01em; line-height:.98; color:var(--warm-ink); background:var(--warm-fill); padding:var(--space-3); transform:rotate(-6deg); }
 .alpha-output { display:flex; flex-direction:column; gap:var(--space-2); font-size:.875rem; color:var(--muted); }
 .alpha-output strong { font-weight:600; font-size:1.125rem; color:var(--ink); }
 .visual-metadata .visual-caption { margin-bottom:var(--space-4); }
@@ -97,11 +97,11 @@
 .studio-directory-meta { display:flex; align-items:center; justify-content:space-between; gap:var(--space-5); font-size:.875rem; color:var(--muted); padding-block:var(--space-4); border-top:1px solid var(--line); }
 .studio-directory-links { display:flex; flex-wrap:wrap; gap:var(--space-6); padding-block:var(--space-7); }
 @media(min-width:1000px) {
- .studio-work>.studio-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .studio-work>.studio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .studio-work .app-card-heading { flex-wrap:wrap; }
 }
 @media(min-width:721px) and (max-width:999px) {
- .studio-work>.studio-grid>.studio-app:last-child { grid-column:1 / -1; }
+
 }
 @media(max-width:960px) {
  .studio-hero { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:var(--space-5); }
@@ -214,9 +214,21 @@
 .gym-card-visual>p:not(.eyebrow),.gym-card-visual>span { font-size:.875rem; color:var(--muted); margin-top:var(--space-4); }
 @media(min-width:1000px) {
  .studio-directory .studio-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
- .studio-directory .studio-app { grid-column:span 2; }
+ .studio-directory .studio-app { grid-column:span 3; }
  .studio-directory .studio-app:nth-child(-n+2) { grid-column:span 3; }
  .studio-directory .studio-app:nth-child(n+3) .app-visual { height:12rem; padding:var(--space-4); }
  .studio-directory .studio-app:nth-child(n+3) .app-card-heading { flex-wrap:wrap; }
 }
 @media(max-width:420px) { .gym-workflow { padding:0; } .gym-workflow li { flex-direction:column; gap:var(--space-2); } }
+
+/* App label colours, like clip labels on an editing timeline. Each app keeps
+   its colour wherever it appears. */
+.studio-app,.studio-feature { --label:var(--line); }
+.studio-app:has(a[href*="slate"]) { --label:var(--label-slate); }
+.studio-app:has(a[href*="cuttlefish"]) { --label:var(--label-cuttlefish); }
+.studio-app:has(a[href*="starling"]),.studio-feature:has(a[href*="starling"]) { --label:var(--label-starling); }
+.studio-app:has(a[href*="gym-buddy"]),.studio-feature:has(a[href*="gym-buddy"]) { --label:var(--label-gym); }
+.studio-app,.studio-feature { border:0; border-top:4px solid var(--label); }
+.studio-app { transition:background-color .18s ease; }
+.studio-app:hover,.studio-app:focus-within { border-color:var(--label); background:var(--dark-hover); }
+:root[data-theme="light"] .studio-app:hover,:root[data-theme="light"] .studio-app:focus-within { background:#F6F7F9; }
