@@ -1,0 +1,27 @@
+.work-sections { display:flex; flex-wrap:wrap; gap:var(--space-5); padding-block:var(--space-4); border-bottom:1px solid var(--line); }
+.work-sections a { display:inline-flex; align-items:center; min-height:44px; font-size:1rem; }
+.work-sections a[aria-current] { color:var(--accent); text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:2px; }
+.work-sections a:hover { color:var(--accent); }
+.portfolio-heading { padding-block:var(--space-7); max-width:48rem; }
+.portfolio-heading h1 { margin-top:var(--space-4); }
+.portfolio-heading>p:not(.eyebrow) { color:var(--muted); font-size:1.25rem; max-width:42ch; margin-top:var(--space-5); }
+.portfolio-collection { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:var(--space-7); padding-block:var(--space-7); border-top:1px solid var(--line); align-items:start; }
+.portfolio-copy h2 { font-size:2rem; max-width:22ch; margin-top:var(--space-3); }
+.portfolio-copy>p:not(.eyebrow) { color:var(--muted); font-size:1.125rem; max-width:42ch; margin-top:var(--space-4); }
+.portfolio-actions { display:flex; flex-wrap:wrap; gap:var(--space-3) var(--space-5); margin-top:var(--space-4); }
+.portfolio-preview { border:1px solid var(--line); padding:var(--space-4); background:var(--panel); min-width:0; }
+.portfolio-preview>a { display:block; position:relative; }
+.portfolio-preview img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+.portfolio-preview-action { display:block; padding:var(--space-3) 0; min-height:44px; font-size:1rem; color:var(--accent); }
+.portfolio-preview a:hover .portfolio-preview-action { text-decoration:underline; text-underline-offset:4px; }
+.portfolio-preview figcaption { display:flex; flex-direction:column; gap:var(--space-2); padding-top:var(--space-3); border-top:1px solid var(--line); font-size:1rem; }
+.portfolio-preview figcaption>span { color:var(--muted); font-size:.875rem; }
+.portfolio-context { display:flex; align-items:center; justify-content:space-between; gap:var(--space-5); border-block:1px solid var(--line); padding-block:var(--space-6); margin-bottom:var(--space-7); }
+.portfolio-context h2 { font-size:1.75rem; }
+.portfolio-context p { color:var(--muted); margin-top:var(--space-3); font-size:1rem; max-width:48ch; }
+.portfolio-context>.inline-link { flex-shrink:0; }
+@media(max-width:720px) {
+ .portfolio-collection { grid-template-columns:1fr; gap:var(--space-5); }
+ .portfolio-context { flex-direction:column; align-items:start; }
+ .portfolio-copy h2 { font-size:1.75rem; }
+}

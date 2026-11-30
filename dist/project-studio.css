@@ -1,0 +1,61 @@
+/* Project detail pages extend the approved studio palette and type roles. */
+.project-studio { padding-block:var(--space-5) var(--space-8); }
+.project-overview { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:var(--space-7); align-items:start; margin-block:var(--space-6); }
+.project-studio .project-page-header { margin:0; max-width:none; }
+.project-studio .project-page-header h1 { font-size:clamp(2.5rem,5vw,4rem); }
+.project-studio .project-page-lead { margin-top:var(--space-5); font-size:1.75rem; max-width:30ch; }
+.project-studio .project-page-intro { margin-top:var(--space-4); font-size:1.125rem; max-width:49ch; }
+.project-snapshot { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--warm); padding:var(--space-5); }
+.project-snapshot dl>div+div { border-top:1px solid var(--line); padding-top:var(--space-4); margin-top:var(--space-4); }
+.project-snapshot dt { color:var(--muted); font-size:.875rem; }
+.project-snapshot dd { margin:var(--space-2) 0 0; font-size:1rem; }
+.project-snapshot>p { color:var(--muted); font-size:1rem; margin-top:var(--space-3); }
+.project-snapshot .inline-link { margin-top:var(--space-3); font-size:1rem; }
+.project-shortcuts { display:flex; flex-wrap:wrap; gap:var(--space-3); padding-bottom:var(--space-7); }
+.project-shortcuts a { display:inline-flex; align-items:center; min-height:48px; padding:var(--space-2) var(--space-4); border:1px solid var(--line); background:var(--panel); font-size:1rem; }
+.project-shortcuts a:hover { color:var(--accent); border-color:var(--accent); }
+.project-studio .project-page-layout { display:block; }
+.project-studio .project-page-body { max-width:none; }
+.project-studio .project-page-body>section { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:var(--space-7); border-top:1px solid var(--line); padding-block:var(--space-6); margin:0; }
+.project-studio .project-page-body>section>h2 { margin:0; font-size:1.75rem; max-width:22ch; }
+.project-section-copy { min-width:0; }
+.project-section-copy>p { color:var(--muted); font-size:1.125rem; max-width:60ch; }
+.project-section-copy>p+p { margin-top:var(--space-4); }
+.project-studio .project-technical { margin-top:var(--space-6); padding:var(--space-5); background:var(--panel); border:1px solid var(--line); }
+.project-studio .project-technical h2 { font-size:1.5rem; }
+.project-studio .project-technical dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-4) var(--space-6); margin-top:var(--space-4); }
+.project-studio .project-technical dl>div { border-top:1px solid var(--line); border-bottom:0; padding-block:var(--space-3) 0; }
+.project-studio .project-technical dd { font-size:1rem; }
+.project-studio .project-technical>p { max-width:65ch; margin-top:var(--space-4); font-size:1rem; }
+.project-studio .project-technical>.inline-link { margin-top:var(--space-4); }
+.project-studio .project-next { margin-top:var(--space-6); }
+.project-studio .project-next a { font-size:1rem; }
+.project-studio .case-summary { margin-bottom:var(--space-7); gap:var(--space-5); }
+.project-studio .case-summary dd { font-size:1rem; }
+.project-studio .beaver-documentation { margin-top:var(--space-7); }
+.project-studio .case-details { margin-top:var(--space-7); }
+.project-studio .case-decision { border-left-color:var(--warm); }
+.project-studio .project-feature-list { margin-top:0; }
+.project-studio .project-feature-list>div:first-child { padding-top:0; }
+.project-studio :is(h2,section[id]) { scroll-margin-top:var(--space-6); }
+@media(max-width:960px) {
+ .project-overview { gap:var(--space-5); grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
+ .project-studio .project-page-body>section { gap:var(--space-6); }
+ .project-studio .project-technical dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:720px) {
+ .project-overview { grid-template-columns:1fr; gap:var(--space-5); }
+ .project-studio .project-page-header h1 { font-size:2.75rem; }
+ .project-studio .project-page-lead { font-size:1.5rem; }
+ .project-studio .project-page-body>section { grid-template-columns:1fr; gap:var(--space-4); }
+ .project-studio .project-page-body>section>h2 { max-width:30ch; }
+ .project-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3); padding-bottom:var(--space-6); }
+ .project-shortcuts a { padding:var(--space-3); line-height:1.4; }
+ .project-studio .case-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:420px) {
+ .project-studio .project-page-header h1 { font-size:2.5rem; }
+ .project-snapshot,.project-studio .project-technical { padding:var(--space-4); }
+ .project-studio .project-technical dl,.project-studio .case-summary { grid-template-columns:1fr; }
+ .project-studio .project-page-body>section>h2 { font-size:1.5rem; }
+}
