@@ -23,4 +23,4 @@ node --test tests/*.test.mjs
 - `dist/`: website pages, scripts, styles, artwork, fonts and downloadable CV.
 - `tests/`: tests for the interactive examples, banner, theme and arcade.
 
-Hosting is managed separately. This repository contains no automatic public deployment workflow.
+Pushes to `main` deploy `dist/` to GitHub Pages through `.github/workflows/pages.yml`.
