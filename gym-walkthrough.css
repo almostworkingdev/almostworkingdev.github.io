@@ -1,0 +1,34 @@
+/* Gym Buddy screen tour: a phone frame beside chapter tabs and captions. */
+.gym-tour { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--space-7); align-items:center; margin-bottom:var(--space-7); padding:var(--space-6); border:1px solid var(--line); background:var(--illustration-bg); }
+.gym-phone { width:min(300px,70vw); margin:0; padding:10px; border-radius:42px; background:#111214; box-shadow:0 0 0 1px #3A3B40, 0 24px 60px rgb(0 0 0 / .35); }
+.gym-phone img { display:block; width:100%; height:auto; aspect-ratio:780/1688; border-radius:32px; background:#151515; touch-action:pan-y; user-select:none; -webkit-user-drag:none; }
+.gym-tour-copy { min-width:0; }
+.gym-tour-copy h2 { margin-top:var(--space-3); font-size:clamp(1.75rem,3vw,2.5rem); max-width:20ch; }
+.gym-tour-copy [data-tour-text] { margin-top:var(--space-4); color:var(--muted); font-size:1.125rem; max-width:46ch; min-height:5.4em; }
+.gym-tour-copy>.eyebrow { margin-bottom:var(--space-3); }
+.gym-tour-chapters { display:flex; flex-wrap:wrap; gap:var(--space-2); }
+.gym-tour-chapters button { min-height:44px; padding:var(--space-2) var(--space-4); border:1px solid var(--line); border-radius:0; background:var(--panel); color:var(--ink); font:inherit; font-size:.875rem; cursor:pointer; }
+.gym-tour-chapters button:hover { border-color:var(--accent); color:var(--accent); }
+.gym-tour-chapters button[aria-pressed="true"] { background:var(--warm-fill); border-color:var(--warm-fill); color:var(--warm-ink); }
+.gym-tour-bar { height:3px; margin-top:var(--space-5); background:var(--line); }
+.gym-tour-bar::after { content:""; display:block; height:100%; width:calc(var(--tour-progress,0) * 100%); background:var(--warm); transition:width .2s ease; }
+.gym-tour-nav { display:flex; align-items:center; gap:var(--space-4); margin-top:var(--space-4); }
+.gym-tour-nav [data-tour-position] { color:var(--muted); font-size:.875rem; font-variant-numeric:tabular-nums; margin-right:auto; }
+.gym-tour-nav button { min-height:44px; min-width:7rem; padding:var(--space-2) var(--space-4); border:1px solid var(--line); background:var(--panel); color:var(--ink); font:inherit; font-size:1rem; cursor:pointer; }
+.gym-tour-nav button[data-tour-next] { background:var(--accent); border-color:var(--accent); color:var(--button-text); }
+.gym-tour-nav button:hover:not(:disabled) { border-color:var(--accent-hover); }
+.gym-tour-nav button:disabled { opacity:.4; cursor:default; }
+.gym-tour-note { margin-top:var(--space-4); color:var(--muted); font-size:.875rem; }
+.gym-built { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-4); margin:0; padding:0; list-style:none; margin-block:var(--space-5); }
+.gym-built li { border-top:3px solid var(--warm); padding-top:var(--space-3); }
+.gym-built strong { display:block; font-size:1rem; }
+.gym-built span { display:block; margin-top:var(--space-2); color:var(--muted); font-size:.875rem; }
+@media (prefers-reduced-motion: reduce) { .gym-tour-bar::after { transition:none; } }
+@media (max-width:860px) {
+ .gym-tour { grid-template-columns:1fr; justify-items:center; gap:var(--space-5); padding:var(--space-5) var(--space-4); }
+ .gym-tour-copy { width:100%; }
+ .gym-phone { width:min(230px,62vw); padding:8px; border-radius:34px; }
+ .gym-phone img { border-radius:26px; }
+ .gym-built { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:420px) { .gym-built { grid-template-columns:1fr; } .gym-tour-nav button { min-width:0; flex:1; } }

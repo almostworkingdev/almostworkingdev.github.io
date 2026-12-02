@@ -1,3 +1,127 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2A2B2F"><title>Gym Buddy / Scott</title><meta name="description" content="A free offline gym app for Android, with an installable iPhone web app. Adaptive routines, saved gyms, workout logging and automatic weight progression."><meta property="og:title" content="Gym Buddy / Scott"><meta property="og:description" content="A free offline gym app for Android, with an installable iPhone web app. Adaptive routines, saved gyms, workout logging and automatic weight progression."><meta property="og:type" content="website"><meta property="og:url" content="https://almostworkingdev.github.io/projects/gym-buddy.html"><meta property="og:image" content="https://almostworkingdev.github.io/assets/home-city-poster.webp"><link rel="canonical" href="https://almostworkingdev.github.io/projects/gym-buddy.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preload" as="font" href="../assets/archivo-wdth.woff2" type="font/woff2" crossorigin><script src="../theme-init.js"></script><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../project-studio.css"><script type="module" src="../page.js"></script><script type="module" src="../gym-release.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header container" id="top"><a class="identity" href="../index.html#top" aria-label="Scott Ho-Dente, home">Scott Ho-Dente</a><nav class="main-nav" aria-label="Main navigation"><a href="../work/apps.html" aria-current="page">Work</a><a href="../about.html">About</a></nav><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="theme-moon" d="M20.5 14.1A8.7 8.7 0 0 1 9.9 3.5a8.7 8.7 0 1 0 10.6 10.6Z"/><g class="theme-sun"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></header><main id="main"><article class="project-page container project-studio"><a class="back-link" href="../work/apps.html">All apps &amp; projects</a><div class="project-overview"><header class="project-page-header"><p class="eyebrow">Personal project</p><h1 class="apps-page-title">Gym Buddy</h1><p class="project-page-lead">A plan for the next session</p><p class="project-page-intro">A free offline gym app, built around your week and the equipment you have. Gym Buddy combines editable routines, workout logging and automatic weight progression, with no ads, paywalls or app account.</p></header><aside class="project-snapshot" aria-label="Project summary"><dl><div><dt>My part</dt><dd>Personal app development: shaping the routines, interface and progression workflow, then testing the result.</dd></div><div><dt>Version</dt><dd>Version <span data-gym-version>1.4.0</span>, for Android and iPhone</dd></div></dl><p class="gym-links"><a class="button" data-gym-links data-gym-download hidden href="https://github.com/almostworkingdev/gym-buddy/releases/latest/download/gym-buddy.apk">Download for Android</a><a class="inline-link" href="https://github.com/almostworkingdev/gym-buddy">View the code on GitHub</a></p><p data-gym-pending>The Android download arrives with the first release.</p></aside></div><nav class="project-shortcuts" aria-label="On this project"><a href="#gym-routines">Planning</a><a href="#gym-session">Workouts</a><a href="#gym-progression">Progression</a><a href="#gym-progress">Tracking</a><a href="#gym-offline">Offline &amp; backup</a><a href="#gym-testing">Tests &amp; access</a></nav><div class="project-page-layout"><div class="project-page-body"><section aria-labelledby="gym-routines"><h2 id="gym-routines">Make the plan fit your week</h2><div class="project-section-copy"><p>Onboarding for adults collects goals, experience, body stats, injury information and the shape of the working week. Office, home and off days help suggest training days, with optional reminders.</p><p>Routines use those inputs and the equipment available at saved gyms. Plans can follow full-body, upper/lower or push/pull/legs splits. They are editable and can rebuild when goals or experience change.</p></div></section><section aria-labelledby="gym-session"><h2 id="gym-session">Keep the session moving</h2><div class="project-section-copy"><p>Choose Easy, Medium, Hard or Build-up, which starts easy and ramps up. Sets arrive with targets and a vibrating rest timer. If a machine is taken, swap the exercise, do it later or wait. Freestyle sessions are supported too.</p><p>Each exercise has setup instructions, form tips, common mistakes and a stop warning. A library of 257 training, nutrition and gym facts supplies the fact of the day and material to read during rests.</p></div></section><section aria-labelledby="gym-progression"><h2 id="gym-progression">Adjust the next session’s weight</h2><div class="project-section-copy"><p>Hitting all the target reps increases the weight next time. Missing twice reduces it by 10%, and a “Too heavy” control lets the user respond during training.</p><p>The weekly check-in records how training felt, energy and sleep. Feedback that a session was too easy or too hard helps adjust the targets.</p></div></section><section aria-labelledby="gym-progress"><h2 id="gym-progress">Keep a record of the work</h2><div class="project-section-copy"><p>Track body weight, measurements, weekly streaks and strength estimates. Body-fat and estimated one-rep-max figures are presented as estimates. Progress photos are available on Android.</p><p>Multiple saved gyms have their own equipment checklists and explanatory notes. GPS suggests which of those saved gyms the user is at.</p></div></section><section aria-labelledby="gym-offline"><h2 id="gym-offline">Keep training data on the device</h2><div class="project-section-copy"><p>There is no app server or account. Training data is stored on-device, with file export and restore, plus Android auto-backup. Units can be switched between kg and lb, and the interface includes theme settings.</p><p>The iPhone version is an installable web app: add it to the Home Screen for offline use. Android uses a signed APK.</p></div></section><section aria-labelledby="gym-testing"><h2 id="gym-testing">A working build, with public links to follow</h2><div class="project-section-copy"><p>Gym Buddy is at v<span data-gym-version>1.4.0</span>. It uses React Native, Expo SDK 58, TypeScript, Expo Router and Zustand for persisted on-device state. Its own test suite has approximately 270 Jest tests.</p><p>This is a personal project. Public distribution is still being prepared; source and installation links will be added when public URLs are available.</p></div></section></div><aside class="project-page-aside project-technical" aria-label="Project facts"><h2>At a glance</h2><dl><div><dt>Context</dt><dd>Personal project</dd></div><div><dt>Stack</dt><dd>React Native, Expo and TypeScript</dd></div><div><dt>State &amp; navigation</dt><dd>Zustand and Expo Router</dd></div><div><dt>Tests</dt><dd>~270 Jest tests, project-reported</dd></div><div><dt>Features</dt><dd>Adaptive routines, workout logging, weight progression, saved gyms and backups</dd></div><div><dt>Platforms</dt><dd>Android app and iPhone web app</dd></div><div><dt>Source</dt><dd><a class="inline-link" href="https://github.com/almostworkingdev/gym-buddy">On GitHub</a></dd></div></dl></aside></div><nav class="project-next" aria-label="More app work"><span>More projects</span><a class="inline-link" href="../work/apps.html">All apps &amp; projects</a></nav></article></main><footer class="site-footer container"><div class="footer-heading"><a class="identity" href="../index.html" data-arcade-unlock aria-label="Scott Ho-Dente, home">Scott Ho-Dente</a><span>Cape Town, South Africa</span></div><nav class="footer-links" aria-label="More from Scott"><a href="../work/apps.html">App work</a><a href="../work/portfolio.html">Portfolio</a><a href="../about.html">About me</a><a href="../work/experience.html">Experience</a><a href="mailto:scotthodente@gmail.com" aria-label="Email me at scotthodente@gmail.com">Email me</a></nav><div class="footer-bottom"><span>© <span id="year">2026</span> Scott Ho-Dente</span><div class="theme-preferences"><label for="theme-preference">Theme</label><select id="theme-preference" aria-label="Site theme"><option value="dark">After Hours</option><option value="light">Light</option><option value="system">Device setting</option></select></div><a href="#top">Back to top</a></div></footer></body></html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2A2B2F"><title>Gym Buddy / Scott</title><meta name="description" content="A free offline gym and food app for Android, with an installable iPhone web app. Adaptive routines, guided workouts, protein-first food tracking, recipe import and goals, with all data kept on the phone."><meta property="og:title" content="Gym Buddy / Scott"><meta property="og:description" content="A free offline gym and food app for Android, with an installable iPhone web app. Adaptive routines, guided workouts, protein-first food tracking, recipe import and goals, with all data kept on the phone."><meta property="og:type" content="website"><meta property="og:url" content="https://almostworkingdev.github.io/projects/gym-buddy.html"><meta property="og:image" content="https://almostworkingdev.github.io/assets/gym-buddy/08-home.webp"><link rel="canonical" href="https://almostworkingdev.github.io/projects/gym-buddy.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preload" as="font" href="../assets/archivo-wdth.woff2" type="font/woff2" crossorigin><script src="../theme-init.js"></script><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../project-studio.css"><link rel="stylesheet" href="../gym-walkthrough.css"><script type="module" src="../page.js"></script><script type="module" src="../gym-release.js"></script><script type="module" src="../gym-walkthrough.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header container" id="top"><a class="identity" href="../index.html#top" aria-label="Scott Ho-Dente, home">Scott Ho-Dente</a><nav class="main-nav" aria-label="Main navigation"><a href="../work/apps.html" aria-current="page">Work</a><a href="../about.html">About</a></nav><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="theme-moon" d="M20.5 14.1A8.7 8.7 0 0 1 9.9 3.5a8.7 8.7 0 1 0 10.6 10.6Z"/><g class="theme-sun"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></header><main id="main">
+<article class="project-page container project-studio">
+<a class="back-link" href="../work/apps.html">All apps &amp; projects</a>
+<div class="project-overview">
+<header class="project-page-header">
+<p class="eyebrow">Personal project</p>
+<h1 class="apps-page-title">Gym Buddy</h1>
+<p class="project-page-lead">A plan for the next session</p>
+<p class="project-page-intro">A free gym and food app built around your week, your gym and your goal. Routines, guided workouts, automatic weight progression and protein-first food tracking. No ads, paywalls, account or server: everything stays on the phone.</p>
+</header>
+<aside class="project-snapshot" aria-label="Project summary">
+<dl>
+<div><dt>My part</dt><dd>Product design and direction. I set the requirements, worked through each spec and plan with Claude Code, reviewed every screen and tested each build on my phone.</dd></div>
+<div><dt>Version</dt><dd>Version <span data-gym-version>1.7.1</span>, for Android and iPhone</dd></div>
+</dl>
+<p class="gym-links">
+<a class="button" data-gym-links data-gym-download hidden href="https://github.com/almostworkingdev/gym-buddy/releases/latest/download/gym-buddy.apk">Download for Android</a>
+<a class="inline-link" href="https://github.com/almostworkingdev/gym-buddy">View the code on GitHub</a>
+</p>
+<p data-gym-pending>The code is public. The first Android download goes up with the first public release.</p>
+</aside>
+</div>
+
+<section class="gym-tour" id="gym-walkthrough" data-image-base="../assets/gym-buddy/" aria-labelledby="gym-tour-title">
+<figure class="gym-phone">
+<img data-tour-image src="../assets/gym-buddy/01-setup-welcome.webp" width="780" height="1688" alt="Gym Buddy screen: A minute of questions" decoding="async">
+</figure>
+<div class="gym-tour-copy">
+<p class="eyebrow">Take the tour</p>
+<div class="gym-tour-controls" data-tour-controls hidden>
+<div class="gym-tour-chapters" data-tour-chapters role="group" aria-label="Jump to a part of the app"></div>
+</div>
+<h2 id="gym-tour-title" data-tour-title>A minute of questions</h2>
+<p data-tour-text>Setup asks for your name, body stats, experience and anything sore. No account, and nothing leaves the phone.</p>
+<div data-tour-controls hidden>
+<div class="gym-tour-bar" data-tour-bar aria-hidden="true"></div>
+<div class="gym-tour-nav">
+<span data-tour-position>1 / 17</span>
+<button type="button" data-tour-previous>Previous</button>
+<button type="button" data-tour-next>Next</button>
+</div>
+</div>
+<p class="gym-tour-note">Real screens from the web build, with made-up data for a user called Sam. Use the arrow keys or swipe the phone.</p>
+<p class="sr-only" data-tour-status aria-live="polite"></p>
+</div>
+</section>
+
+<nav class="project-shortcuts" aria-label="On this project">
+<a href="#gym-plan">Planning</a>
+<a href="#gym-train">Workouts</a>
+<a href="#gym-food">Food</a>
+<a href="#gym-progress">Progress &amp; goals</a>
+<a href="#gym-private">Privacy</a>
+<a href="#gym-built">How it was built</a>
+</nav>
+<div class="project-page-layout">
+<div class="project-page-body">
+<section aria-labelledby="gym-plan">
+<h2 id="gym-plan">Make the plan fit your week</h2>
+<div class="project-section-copy">
+<p>Setup for adults collects goals, experience, body stats, injuries and the shape of the working week. Office, home and off days decide which days are suggested for the gym.</p>
+<p>A tape-measure body check (body fat, FFMI and waist-to-height, not BMI) suggests one of five builds. Routines follow from the build and the equipment at each saved gym, and rebuild when goals or experience change. GPS suggests which saved gym you are at.</p>
+</div>
+</section>
+<section aria-labelledby="gym-train">
+<h2 id="gym-train">Keep the session moving</h2>
+<div class="project-section-copy">
+<p>Choose Easy, Medium, Hard or Build-up. A guided 5 to 8 minute warm-up comes first, with warm-up sets on the first lift. After 14 or more days off, two lighter “easing back in” weeks start automatically.</p>
+<p>Sets arrive filled in. Hit every target rep and the weight goes up next time; miss twice and it drops 10%. If a machine is taken, swap the exercise or do it later. The rest timer keeps running with the screen off, and every exercise has a how-to guide.</p>
+</div>
+</section>
+<section aria-labelledby="gym-food">
+<h2 id="gym-food">Eat for the goal</h2>
+<div class="project-section-copy">
+<p>A protein-first daily target with a calorie estimate. Search 366 built-in foods, including South African staples, log in portions like “1 breast”, scan a barcode (Open Food Facts) or add your own foods.</p>
+<p>Recipes work out protein and calories per portion. Import one from a TikTok link, or share a screenshot or saved video into the app: on-screen text is read on the phone with Google ML Kit, and speech with an optional on-device Whisper model.</p>
+</div>
+</section>
+<section aria-labelledby="gym-progress">
+<h2 id="gym-progress">See the progress</h2>
+<div class="project-section-copy">
+<p>Body weight, measurements, streaks, history and an estimated one-rep max for each main lift. Progress photos on Android. Body-fat and strength figures are labelled as estimates.</p>
+<p>Each build has a goal with visible progress, weekly challenges, milestones and share cards, plus a Stay-fit mode once you get there. Calories burned come from logged workouts or, optionally, Health Connect.</p>
+</div>
+</section>
+<section aria-labelledby="gym-private">
+<h2 id="gym-private">Private by design</h2>
+<div class="project-section-copy">
+<p>There is no app server or account. Data is stored on the device, with file export and restore and Android auto-backup. Nothing is sent anywhere except lookups the user triggers: a barcode, a TikTok link, or the optional speech-model download.</p>
+<p>Android uses a signed APK that checks GitHub once a day for updates. The iPhone version is an installable web app that works offline from the Home Screen.</p>
+</div>
+</section>
+<section aria-labelledby="gym-built">
+<h2 id="gym-built">How it was built</h2>
+<div class="project-section-copy">
+<p>Built with Claude Code from written specs. Each feature started as a design spec, became a step-by-step plan, then shipped with tests on its own release branch. 15 versions shipped, from 1.0.0 to 1.7.1.</p>
+<ol class="gym-built">
+<li><strong>Spec</strong><span>6 design specs, from the first design to the food tracker</span></li>
+<li><strong>Plan</strong><span>7 implementation plans, one per feature</span></li>
+<li><strong>Test</strong><span>~378 Jest tests in 61 files, plus lint and typecheck</span></li>
+<li><strong>Release</strong><span>A <code>release/vX.Y.Z</code> branch and changelog entry per version</span></li>
+</ol>
+<p><a class="inline-link" href="https://github.com/almostworkingdev/gym-buddy/tree/main/docs/superpowers">Read the specs and plans</a> &nbsp; <a class="inline-link" href="https://github.com/almostworkingdev/gym-buddy/blob/main/CHANGELOG.md">Read the changelog</a></p>
+</div>
+</section>
+</div>
+<aside class="project-page-aside project-technical" aria-label="Project facts">
+<h2>At a glance</h2>
+<dl>
+<div><dt>Context</dt><dd>Personal project</dd></div>
+<div><dt>Stack</dt><dd>React Native 0.88, Expo SDK 58 and TypeScript</dd></div>
+<div><dt>State &amp; navigation</dt><dd>Zustand on expo-sqlite, Expo Router</dd></div>
+<div><dt>On-device AI</dt><dd>Google ML Kit text recognition (Kotlin module), whisper.rn speech-to-text</dd></div>
+<div><dt>Tests</dt><dd>~378 Jest tests, React Native Testing Library</dd></div>
+<div><dt>Platforms</dt><dd>Android app and iPhone web app</dd></div>
+<div><dt>Source</dt><dd><a class="inline-link" href="https://github.com/almostworkingdev/gym-buddy">On GitHub</a></dd></div>
+</dl>
+</aside>
+</div>
+<nav class="project-next" aria-label="More app work">
+<span>More projects</span>
+<a class="inline-link" href="../work/apps.html">All apps &amp; projects</a>
+</nav>
+</article>
+</main><footer class="site-footer container"><div class="footer-heading"><a class="identity" href="../index.html" data-arcade-unlock aria-label="Scott Ho-Dente, home">Scott Ho-Dente</a><span>Cape Town, South Africa</span></div><nav class="footer-links" aria-label="More from Scott"><a href="../work/apps.html">App work</a><a href="../work/portfolio.html">Portfolio</a><a href="../about.html">About me</a><a href="../work/experience.html">Experience</a><a href="mailto:scotthodente@gmail.com" aria-label="Email me at scotthodente@gmail.com">Email me</a></nav><div class="footer-bottom"><span>© <span id="year">2026</span> Scott Ho-Dente</span><div class="theme-preferences"><label for="theme-preference">Theme</label><select id="theme-preference" aria-label="Site theme"><option value="dark">After Hours</option><option value="light">Light</option><option value="system">Device setting</option></select></div><a href="#top">Back to top</a></div></footer></body></html>
