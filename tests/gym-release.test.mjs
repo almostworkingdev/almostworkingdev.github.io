@@ -1,23 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRelease, applyRelease } from '../gym-release.js';
+import { parseManifest, applyRelease } from '../gym-release.js';
+const apkUrl = 'https://raw.githubusercontent.com/almostworkingdev/gym-buddy/apk/gym-buddy.apk';
+const apk = { browser_download_url: apkUrl };
 
-const apk = { name: 'gym-buddy.apk', browser_download_url: 'https://github.com/almostworkingdev/gym-buddy/releases/download/v1.5.0/gym-buddy.apk' };
-
-test('reads the version from a v-prefixed tag and finds the APK', () => {
-  assert.deepEqual(parseRelease({ tag_name: 'v1.5.0', assets: [apk] }), { version: '1.5.0', apkUrl: apk.browser_download_url });
+test('reads the version and APK link from the update manifest', () => {
+  assert.deepEqual(parseManifest({ version: '1.7.1', versionCode: 15, apk: { url: apkUrl } }), { version: '1.7.1', apkUrl });
 });
 
-test('a release without the APK still updates the version', () => {
-  assert.deepEqual(parseRelease({ tag_name: '1.5.0', assets: [] }), { version: '1.5.0', apkUrl: null });
+test('a manifest without an https APK link still updates the version', () => {
+  assert.deepEqual(parseManifest({ version: '1.7.1' }), { version: '1.7.1', apkUrl: null });
+  assert.deepEqual(parseManifest({ version: '1.7.1', apk: { url: 'javascript:alert(1)' } }), { version: '1.7.1', apkUrl: null });
 });
 
-test('drafts, pre-releases and odd tags are ignored', () => {
-  assert.equal(parseRelease({ tag_name: 'v2.0.0', prerelease: true, assets: [apk] }), null);
-  assert.equal(parseRelease({ tag_name: 'v2.0.0', draft: true, assets: [apk] }), null);
-  assert.equal(parseRelease({ tag_name: 'latest-build', assets: [apk] }), null);
-  assert.equal(parseRelease(null), null);
+test('missing or odd versions are ignored', () => {
+  assert.equal(parseManifest({ version: 'latest-build' }), null);
+  assert.equal(parseManifest({}), null);
+  assert.equal(parseManifest(null), null);
 });
+
 
 function fakeDoc() {
   const make = attrs => ({ ...attrs });

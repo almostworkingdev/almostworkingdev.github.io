@@ -1,18 +1,17 @@
-// Keeps the Gym Buddy version and download link in step with the latest
-// GitHub release. The page ships with the last known version, so if GitHub
-// can't be reached (or the repo isn't public yet) nothing changes.
+// Keeps the Gym Buddy version and download link in step with the app's own
+// update manifest (updates/latest.json), which the in-app updater also reads.
+// The page ships with the last known version, so if GitHub can't be reached
+// nothing changes.
 
-export const REPO = 'almostworkingdev/gym-buddy';
-export const APK_NAME = 'gym-buddy.apk';
-const CACHE_KEY = 'gym-buddy-release';
+export const MANIFEST_URL = 'https://raw.githubusercontent.com/almostworkingdev/gym-buddy/main/updates/latest.json';
+const CACHE_KEY = 'gym-buddy-manifest';
 const CACHE_MS = 60 * 60 * 1000;
 
-export function parseRelease(release, assetName = APK_NAME) {
-  if (!release || release.draft || release.prerelease) return null;
-  const version = String(release.tag_name || '').trim().replace(/^v/i, '');
+export function parseManifest(manifest) {
+  const version = String(manifest?.version || '').trim();
   if (!/^\d+(\.\d+)*$/.test(version)) return null;
-  const asset = (release.assets || []).find(a => a && a.name === assetName);
-  return { version, apkUrl: asset ? asset.browser_download_url : null };
+  const url = manifest.apk?.url;
+  return { version, apkUrl: typeof url === 'string' && url.startsWith('https://') ? url : null };
 }
 
 function readCache() {
@@ -41,8 +40,8 @@ export async function initGymRelease(doc = document) {
   let info = readCache();
   if (info === undefined) {
     try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
-      info = res.ok ? parseRelease(await res.json()) : null;
+      const res = await fetch(MANIFEST_URL);
+      info = res.ok ? parseManifest(await res.json()) : null;
     } catch {
       info = null;
     }
